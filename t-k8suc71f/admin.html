@@ -7,30 +7,30 @@
 <title>예식링크 관리 — 아나운서 김미령</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--rose:#b07060;--rose-d:#9a5050;--rose-l:#fdf0ee;--line:#f0dada;--bg:#fbf7f6;--ink:#1a1a1a;--sub:#666;--red:#d0342c;--ok:#3f8a5a}
+:root{--rose:#8E2F45;--rose-d:#6E1F33;--rose-l:#F8ECEE;--line:#EBD3D8;--bg:#FCF9F5;--ink:#1a1a1a;--sub:#666;--red:#d0342c;--ok:#3f8a5a}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Noto Sans KR',-apple-system,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6}
 .wrap{max-width:920px;margin:0 auto;padding:18px 14px 80px}
 h1{font-family:'Noto Serif KR',serif;font-size:21px;font-weight:600}
 .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .top .sp{flex:1}
-.btn{font:inherit;font-size:14px;font-weight:600;border-radius:10px;padding:9px 14px;cursor:pointer;border:1px solid #e3cfcf;background:#fff;color:#444;white-space:nowrap}
+.btn{font:inherit;font-size:14px;font-weight:600;border-radius:10px;padding:9px 14px;cursor:pointer;border:1px solid #E3CFD4;background:#fff;color:#444;white-space:nowrap}
 .btn.pri{background:var(--rose);border-color:var(--rose);color:#fff}
-.btn.danger{color:var(--red);border-color:#f0c8c4}
+.btn.danger{color:var(--red);border-color:#F0C4CE}
 .btn.sm{font-size:13px;padding:6px 10px;border-radius:8px}
 .btn:disabled{opacity:.5}
-input,textarea,select{font:inherit;font-size:15px;border:1px solid #e3cfcf;border-radius:9px;padding:9px 11px;background:#fff;width:100%;outline:none}
-input:focus,textarea:focus{border-color:#cf9c9c}
+input,textarea,select{font:inherit;font-size:15px;border:1px solid #E3CFD4;border-radius:9px;padding:9px 11px;background:#fff;width:100%;outline:none}
+input:focus,textarea:focus{border-color:#D09BA7}
 .panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
 .usage{font-size:13px;color:var(--sub);margin-bottom:12px}
-.ubar{height:6px;background:#f1e4e4;border-radius:4px;overflow:hidden;margin-top:4px}
+.ubar{height:6px;background:#F1E4E7;border-radius:4px;overflow:hidden;margin-top:4px}
 .ubar i{display:block;height:100%;background:var(--rose)}
 .filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.fchip{font:inherit;font-size:13.5px;border:1px solid #e6d2d2;background:#fff;border-radius:18px;padding:5px 12px;cursor:pointer}
-.fchip.on{background:#3a2c2c;color:#fff;border-color:#3a2c2c}
+.fchip{font:inherit;font-size:13.5px;border:1px solid #E6D2D7;background:#fff;border-radius:18px;padding:5px 12px;cursor:pointer}
+.fchip.on{background:#3A2C2F;color:#fff;border-color:#3A2C2F}
 .list{display:flex;flex-direction:column;gap:8px}
 .row{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
-.row:hover{border-color:#e2bcbc}
+.row:hover{border-color:#E2BCC5}
 .row .dd{font-weight:700;color:var(--rose-d);min-width:58px;font-size:14px}
 .row .nm{font-weight:700;font-size:15.5px}
 .row .sub{font-size:13px;color:var(--sub)}
@@ -49,22 +49,22 @@ input:focus,textarea:focus{border-color:#cf9c9c}
 .linkbox input{font-size:13px;color:#555;background:#faf6f6}
 h2{font-family:'Noto Serif KR',serif;font-size:17px;font-weight:600;margin-bottom:10px}
 table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{border:1px solid #efdede;padding:8px 9px;vertical-align:top;text-align:left}
-th{background:#fdf5f4;font-weight:700;white-space:nowrap;width:1%}
+th,td{border:1px solid #EFDEE2;padding:8px 9px;vertical-align:top;text-align:left}
+th{background:#FCF7F2;font-weight:700;white-space:nowrap;width:1%}
 td.v{white-space:pre-wrap}
 .ord td:first-child{font-weight:700;white-space:nowrap;background:#fffafa;width:110px}
-.blank{color:#c9a9a9}
-.qa{border-bottom:1px solid #f4e6e6;padding:10px 0}
+.blank{color:#CAA8B0}
+.qa{border-bottom:1px solid #F4E6E9;padding:10px 0}
 .qa:last-child{border-bottom:none}
-.qa .qq{font-weight:700;font-size:14px;color:#5a3a3a;margin-bottom:4px}
+.qa .qq{font-weight:700;font-size:14px;color:#5B3941;margin-bottom:4px}
 .qa .aa{white-space:pre-wrap;font-size:14.5px}
 .qa .who{font-size:12.5px;font-weight:700;color:var(--rose-d);margin-top:6px}
-.frow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f4e6e6;flex-wrap:wrap}
+.frow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #F4E6E9;flex-wrap:wrap}
 .frow:last-child{border-bottom:none}
 .frow .fl{font-size:12.5px;font-weight:700;color:var(--rose-d);min-width:90px}
 .frow .fn{flex:1;min-width:140px;font-size:14px;word-break:break-all}
 audio{width:100%;height:36px;margin-top:4px}
-.textbox{white-space:pre-wrap;background:#fffafa;border:1px solid #f3e3e3;border-radius:10px;padding:12px;font-family:'Noto Serif KR',serif;font-size:14.5px;line-height:1.9}
+.textbox{white-space:pre-wrap;background:#fffafa;border:1px solid #F3E3E7;border-radius:10px;padding:12px;font-family:'Noto Serif KR',serif;font-size:14.5px;line-height:1.9}
 .modal{position:fixed;inset:0;background:rgba(30,20,20,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
 .modal.on{display:flex}
 .mbox{background:#fff;border-radius:16px;padding:20px;max-width:440px;width:100%;max-height:92vh;overflow:auto}
@@ -74,7 +74,7 @@ audio{width:100%;height:36px;margin-top:4px}
 .fg label{display:block;font-size:13px;font-weight:700;color:#555;margin-bottom:4px}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mnav{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2b2222;color:#fff;font-size:14px;border-radius:22px;padding:9px 18px;opacity:0;transition:opacity .2s;z-index:60;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2B2224;color:#fff;font-size:14px;border-radius:22px;padding:9px 18px;opacity:0;transition:opacity .2s;z-index:60;pointer-events:none}
 .toast.on{opacity:1}
 .login{max-width:360px;margin:12vh auto 0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
 .login h1{margin-bottom:6px}
