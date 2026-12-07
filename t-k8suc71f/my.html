@@ -376,7 +376,7 @@ function secOrder(){
       <div class="ocol"><div class="ot">${esc(it.title)}${it.required?' <span class="badge b-req">필수</span>':""}${it.custom?' <span class="badge b-add">추가</span>':""}${click&&!RO?' <span class="ochev">›</span>':""}</div>${sumHtml}</div>
       ${RO?"":`<span class="ordctl"><button type="button" class="ob" data-mv="${it.id}" data-dir="-1" ${i===0?"disabled":""} aria-label="위로">▲</button><button type="button" class="ob" data-mv="${it.id}" data-dir="1" ${i===list.length-1?"disabled":""} aria-label="아래로">▼</button>${WED.KEEP.includes(it.id)?'<span class="ob-sp"></span>':`<button type="button" class="ob ox" data-rm="${it.id}" aria-label="빼기">✕</button>`}</span>`}
     </li>`; }).join("");
-  return `<p class="sec-title">식순</p><p class="sec-desc">기본 식순으로 채워 두었어요. <b>›</b> 표시가 있는 식순을 누르면 창이 떠요. 원하는 방식을 골라 주세요.<br>▲▼로 순서를 바꾸고, 하지 않는 식순은 ✕로 빼 주세요.</p>
+  return `<p class="sec-title">식순</p><p class="sec-desc">기본 식순으로 채워 두었어요. <b>›</b> 표시가 있는 식순을 누르면 창이 떠요. 원하는 방식을 골라 주세요.<br><span style="color:var(--red)">▲▼로 순서를 바꾸고, 하지 않는 식순은 ✕로 빼 주세요.</span></p>
   <div class="card" style="padding:6px 12px"><ol class="olist">${rows}</ol></div>
   ${RO?"":`<div class="addrow" style="margin:0 2px 4px">${removed.map(it=>`<button type="button" class="addbtn" data-restore="${it.id}">+ ${esc(it.title)}</button>`).join("")}<button type="button" class="addbtn" data-cuadd="1">+ 직접 추가</button></div>
   <p class="hint" style="margin:0 4px">필수 식순(식전안내·개식사·맞절·성혼선언문·행진)은 뺄 수 없어요.</p>`}
@@ -393,7 +393,9 @@ function openSheet(id){
   let h=`<div class="sh-h"><b>${esc(cu?(cu.title||"새 식순"):it.title)}</b><button type="button" class="sh-x" id="shClose">완료</button></div>`;
   switch(it.kind){
     case "custom": h+=fText("_cutitle","식순 이름",{req:1,ph:"예) 케이크 커팅, 성장 영상 상영"})+`<p class="hint">음원이 필요하면 '음원·파일' 단계에서 '+ 음원 추가'로 올려 주세요.</p>`; break;
-    case "choice": case "multi": h+=`<p class="sh-q">${esc(it.q)}</p>`+chipRow("c."+id,it.opts,it.kind==="multi"); break;
+    case "choice": case "multi": h+=`<p class="sh-q">${esc(it.q)}</p>`+chipRow("c."+id,it.opts,it.kind==="multi");
+      if(id==="hwachok"&&D["c.hwachok"]==="신랑부모님 입장 후 신부부모님 입장") h+=`<p class="sh-q" style="margin-top:18px">리마인드 웨딩을 희망하는 경우 각 부모님의 결혼기념일을 적어주세요!</p><div class="grid2">${fText("hw.g","신랑부모님",{ph:"예) 1990년 5월 12일"})}${fText("hw.b","신부부모님",{ph:"예) 1992년 10월 3일"})}</div><p class="hint">리마인드 웨딩을 하지 않으시면 비워 두셔도 돼요.</p>`;
+      break;
     case "bride": h+=`<p class="sh-q">① 신부님은 어떻게 등장하시나요?</p>${chipRow("c.bride.how",WED.BRIDE_A)}<p class="sh-q" style="margin-top:18px">② 누구와 함께 입장하시나요?</p>${chipRow("c.bride.with",WED.BRIDE_B)}`; break;
     case "dance": h+=`<p class="sh-q">축무는 누가 해 주시나요?</p><div class="grid2">${fText("dn.name","이름 (또는 팀 이름)",{req:1,ph:"OO댄스팀"})}${fText("dn.rel","관계",{ph:"신부 회사 동기들"})}</div>${fText("dn.story","소개 멘트",{area:1,ph:"예) 신부와 10년 넘게 함께한 친구들이에요."})}<p class="hint">음원이 있다면 '음원·파일' 단계에서 '+ 음원 추가'로 올려 주세요.</p>`; break;
     case "ring": h+=`<p class="sh-q">화동이 있나요?</p>${chipRow("c.ring",["화동 없음","화동 있음"])}`;
@@ -413,7 +415,7 @@ function openSheet(id){
   $$("input[data-k],textarea[data-k]",box).forEach(el=>{ el.addEventListener("input",()=>put(el.dataset.k,el.value)); if(el.tagName==="TEXTAREA") autoGrow(el); });
   $$("[data-chips]",box).forEach(cb=>{ const k=cb.dataset.chips, multi=!!cb.dataset.multi; $$(".chip",cb).forEach(ch=>ch.onclick=()=>{ if(RO) return; const v=ch.dataset.v;
     if(multi){ let arr=Array.isArray(D[k])?[...D[k]]:[]; if(v==="특별한 연출 없어요") arr=arr.includes(v)?[]:[v]; else { arr=arr.filter(x=>x!=="특별한 연출 없어요"); arr=arr.includes(v)?arr.filter(x=>x!==v):[...arr,v]; } put(k,arr); $$(".chip",cb).forEach(c=>c.classList.toggle("on",arr.includes(c.dataset.v))); }
-    else { put(k,v); $$(".chip",cb).forEach(c=>c.classList.toggle("on",c.dataset.v===v)); if(k==="c.ring"){ setEvent("예물교환 화동",v==="화동 있음"); openSheet(id); } } }); });
+    else { put(k,v); $$(".chip",cb).forEach(c=>c.classList.toggle("on",c.dataset.v===v)); if(k==="c.ring"){ setEvent("예물교환 화동",v==="화동 있음"); openSheet(id); } if(k==="c.hwachok") openSheet(id); } }); });
   $$(".decl",box).forEach(card=>{ $(".decl-top",card).onclick=e=>{ if(e.target.closest(".peek")){ const p=$(".decl-paper",card); const open=p.style.display==="none"; p.style.display=open?"":"none"; e.target.textContent=open?"접기":"원문 보기"; return; } if(RO) return; put("decl.choice",card.dataset.sid); openSheet(id); rerenderSec("files"); }; });
   $("#shClose").onclick=closeSheet;
 }
@@ -442,7 +444,7 @@ function secFiles(){
     <div class="music" data-music="invite"><div class="flist">${inv.map(fileRow).join("")}</div><input type="file" accept="image/*,.pdf" hidden data-up="invite"><button type="button" class="upbtn" data-pick="invite">${ICON.up}청첩장 이미지 올리기 (선택)</button><div class="prog"><i></i></div></div>
   </div>
   <div class="card" id="m-video"><div class="card-h"><span class="card-t">🎬 식중영상</span></div>
-    <p class="fixed-note" style="margin-bottom:10px">있다면 올려 주세요. 5분 정도 영상까지 올릴 수 있어요 (1GB까지). 용량이 크면 와이파이에서 올려 주세요.</p>
+    <p class="fixed-note" style="margin-bottom:10px">있다면 올려 주세요. 5분 정도 영상까지 올릴 수 있어요 (1GB까지). 용량이 크면 와이파이에서 올려 주세요.<br><span style="color:var(--red);font-weight:600">영상 업로드가 안 된다면 저에게 카톡으로 보내 주세요 :)</span></p>
     <div class="music" data-music="video"><div class="flist">${vid.map(fileRow).join("")}</div><input type="file" accept="video/*,.mp4,.mov" hidden data-up="video" data-single="1"><button type="button" class="upbtn" data-pick="video">${ICON.up}${vid.length?"다른 영상으로 바꾸기":"영상 파일 올리기"}</button><div class="prog"><i></i></div></div>
     <div style="margin-top:12px">${fText("f.video_link","또는 영상 링크 (구글드라이브 등)",{type:"url",ph:"https://…"})}${fText("f.video_when","언제 틀까요?",{ph:"예) 성혼선언 후 / 행진 직전"})}${fText("f.video_about","어떤 내용인가요?",{ph:"예) 두 사람 어린 시절 사진 영상 / 부모님께 드리는 영상편지"})}</div>
   </div>
@@ -494,7 +496,7 @@ function secInterview(){
 function renderSubmit(){
   const el=$("#s-submit");
   const dl=WED.editDeadline(C.wedding_date);
-  const doneHtml=`<div class="card done-box"><div style="font-size:34px">💌</div><p class="big">제출이 완료됐어요</p></div>
+  const doneHtml=`<div class="card done-box"><div style="font-size:34px">💌</div><p class="big">제출이 완료됐어요</p><p style="color:var(--red);font-size:15px;line-height:1.8;margin-top:6px">최종 제출 후 꼭 저에게 카톡 남겨서<br>"링크 제출 완료했습니다!"라고<br>톡 하나만 남겨 주세요 🙏🏻😊</p></div>
   <div class="card donelist">
     <p>✓ 이 링크에서의 수정은 <b>${dl?WED.fmtDay(dl)+"(예식 3주 전)":"예식 3주 전"}까지</b> 가능하고, 이후에는 잠겨요.<br>그 뒤에 불가피하게 변경해야 하는 부분이 있다면 톡으로 말씀해 주세요.<br>특히 예식일 2주 전부터는 변경을 최대한 지양해 주시길 부탁드려요 🥹</p>
     <p>✓ 보내 주신 내용으로 <b>대본 작업</b>을 시작할게요!<br>예식 주 월·화 중에 <b>전화미팅 일정 조율</b>을 위해 연락드립니다 💛</p>
@@ -578,7 +580,7 @@ async function playFile(id,row){
 async function uploadMany(slot,files,single,box){
   if(!files.length) return;
   for(const file of (single?files.slice(0,1):files)){
-    const lim=slot==="video"?1024:100; if(file.size>lim*1024*1024){ await ask("파일이 너무 커요",`${file.name}\n(${fmtSize(file.size)})\n\n${slot==="video"?"영상은 1GB":"파일은 100MB"}까지 올릴 수 있어요. ${slot==="video"?"영상 링크로 남겨 주세요.":""}`,"확인",""); continue; }
+    const lim=slot==="video"?1024:100; if(file.size>lim*1024*1024){ await ask("파일이 너무 커요",`${file.name}\n(${fmtSize(file.size)})\n\n${slot==="video"?"영상은 1GB":"파일은 100MB"}까지 올릴 수 있어요. ${slot==="video"?"영상 링크로 남기시거나 저에게 카톡으로 보내 주세요 :)":""}`,"확인",""); continue; }
     const prog=box.querySelector(".prog"), bar=prog.querySelector("i"), btn=box.querySelector(".upbtn");
     prog.style.display="block"; bar.style.width="3%"; btn.disabled=true; btn.textContent=`올리는 중… ${file.name}`;
     try{

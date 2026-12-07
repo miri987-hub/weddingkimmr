@@ -36,7 +36,7 @@ window.WED = (function () {
     { id: "pre", title: "식전안내", required: true, kind: "fixed" },
     { id: "open", title: "개식사", required: true, kind: "fixed" },
     { id: "hwachok", title: "화촉점화", kind: "choice", q: "화촉점화는 어떻게 진행하길 희망하시나요?", opts: ["양가 어머님 입장", "신랑부모님 입장 후 신부부모님 입장", "양가 아버님 입장"] },
-    { id: "groom", title: "신랑입장", kind: "choice", q: "신랑입장은 어떻게 할까요?", opts: ["버진로드에서 바로 입장", "문 열고 입장"] },
+    { id: "groom", title: "신랑입장", kind: "choice", q: "신랑입장은 어떻게 할까요?", opts: ["버진로드에서 바로 입장", "뒤에서 문 열고 입장", "앞에서 스크린(문) 열리고 입장"] },
     { id: "bride", title: "신부입장", kind: "bride" },
     { id: "together", title: "신랑신부 동시입장", optional: true, kind: "choice", q: "동시입장은 어떻게 할까요?", opts: ["버진로드에서 바로 입장", "문/커튼 열고 등장 후 입장"] },
     { id: "bow", title: "신랑신부 맞절", required: true, kind: "fixed" },
@@ -44,7 +44,7 @@ window.WED = (function () {
     { id: "ring", title: "예물교환", kind: "ring" },
     { id: "decl", title: "성혼선언문", required: true, kind: "decl" },
     { id: "blessing", title: "덕담", kind: "blessing" },
-    { id: "parents", title: "부모님께 인사", kind: "parents", q: "부모님께 인사는 어떻게 할까요?", opts: ["기본으로 진행 (인사 후 포옹)", "눈물 방지용 손 모으고 파이팅 외치기"] },
+    { id: "parents", title: "부모님께 인사", kind: "parents", q: "부모님께 인사는 어떻게 할까요?", opts: ["기본으로 진행 (인사 후 포옹)", "눈물 방지용 손 모으고 파이팅 외치기", "인사만 진행 (포옹X)"] },
     { id: "guests", title: "내빈인사", kind: "choice", q: "내빈인사는 어떻게 할까요?", opts: ["신랑 신부만 인사", "신랑 신부 & 양가 혼주 다같이 인사"] },
     { id: "speech", title: "축사", kind: "speech", optional: true },
     { id: "song", title: "축가", kind: "song", optional: true },
@@ -116,7 +116,7 @@ window.WED = (function () {
       case "fixed": return "사회자가 진행해요";
       case "ring": return d["c.ring"] === "화동 있음" ? ["화동 있음", g("ring.name"), g("ring.age"), g("ring.rel"), g("ring.sex")].filter(Boolean).join(" · ") : g("c.ring");
       case "vow": return d["vow.mc"] ? "혼인서약서 3 (사회자 질문)" : "최종 파일은 '음원·파일'에";
-      case "choice": return g("c." + it.id);
+      case "choice": { const base = g("c." + it.id); if (it.id === "hwachok" && (g("hw.g") || g("hw.b"))) return base + ` · 결혼기념일 신랑측 ${g("hw.g") || "-"} / 신부측 ${g("hw.b") || "-"}`; return base; }
       case "multi": return (Array.isArray(d["c." + it.id]) ? d["c." + it.id] : []).join(", ");
       case "bride": return [g("c.bride.how"), g("c.bride.with")].filter(Boolean).join(" · ");
       case "decl": { const v = DECLS.find((x) => x.id === d["decl.choice"]); if (!v) return ""; return v.title + (v.who === "parent" ? ` · ${g("decl.rel")} ${g("decl.name")}`.trimEnd() : ""); }
