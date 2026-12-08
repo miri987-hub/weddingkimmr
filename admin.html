@@ -41,6 +41,29 @@ input:focus,textarea:focus{border-color:#D09BA7}
 .st.lock{background:#fff1dc;color:#8a5a10}
 .jeon{display:inline-block;vertical-align:2px;margin-left:6px;font-size:11.5px;font-weight:700;color:#fff;background:#1f2a44;border-radius:10px;padding:1px 8px}
 .muted{color:#999;font-size:12.5px}
+/* calendar */
+.view{display:inline-flex;border:1px solid #E3CFD4;border-radius:12px;overflow:hidden;background:#fff}
+.view button{font:inherit;font-size:14px;font-weight:700;border:0;background:none;padding:8px 16px;cursor:pointer;color:#7a6a6a}
+.view button.on{background:var(--rose);color:#fff}
+.mhead{display:flex;align-items:center;gap:8px;margin:4px 0 10px}
+.mhead .mt{font-family:'Noto Serif KR',serif;font-size:20px;font-weight:600;min-width:130px;text-align:center}
+.mnav2{width:40px;height:40px;border-radius:50%;border:1px solid #E3CFD4;background:#fff;cursor:pointer;font-size:18px;color:var(--rose-d)}
+.today{font:inherit;font-size:13px;border:1px solid #E3CFD4;background:#fff;border-radius:16px;padding:5px 12px;cursor:pointer}
+.msum{margin-left:auto;font-size:13px;color:var(--sub);text-align:right}.msum b{color:var(--ok)}.msum i{font-style:normal;color:#8a7a7a;font-weight:700}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--sub);margin-bottom:8px}.legend span{display:inline-flex;align-items:center;gap:5px}.legend em{width:12px;height:12px;border-radius:3px;display:inline-block}
+.cal{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.dow,.cgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.dow div{font-size:12.5px;font-weight:700;text-align:center;padding:7px 0;color:#7a6a6a;background:#FCF7F2;border-bottom:1px solid #EFDEE2}
+.dow div:first-child{color:var(--red)}.dow div:last-child{color:#3a5a9a}
+.cell{min-width:0;min-height:104px;border-right:1px solid #F3E6E9;border-bottom:1px solid #F3E6E9;padding:5px 5px 6px;display:flex;flex-direction:column;gap:4px}
+.cell:nth-child(7n){border-right:0}.cell.out{background:#FCFAF8}.cell.out .d{color:#cdbfc2}
+.cell .d{font-size:13px;font-weight:700;color:#555}.cell.sun .d{color:var(--red)}.cell.sat .d{color:#3a5a9a}
+.cell.now .d{background:var(--rose);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center}
+.ev{display:block;width:100%;text-align:left;font:inherit;font-size:12.5px;line-height:1.35;border:0;border-left:3px solid #c9b8bc;background:#f5f0f0;color:#4a3c3f;border-radius:5px;padding:4px 6px;cursor:pointer;overflow-wrap:anywhere}
+.ev b{font-weight:700;white-space:nowrap}.ev.sub{background:#e6f4ea;border-left-color:var(--ok);color:#24553a}
+.ev.jeon{box-shadow:inset 0 0 0 1px #1f2a44}.ev .tag{display:inline-block;font-size:10.5px;font-weight:700;color:#fff;background:#1f2a44;border-radius:8px;padding:0 5px;margin-left:3px;vertical-align:1px}
+.agenda{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+@media(max-width:600px){.cell{min-height:64px;padding:4px 2px}.ev{font-size:0;padding:0;height:7px;border-left:0;border-radius:4px;background:#c9b8bc}.ev.sub{background:var(--ok)}.ev.jeon{background:#1f2a44}.ev b,.ev .tag{display:none}.msum{width:100%;text-align:left;margin:0}.mhead{flex-wrap:wrap}}
 .empty{text-align:center;color:#999;padding:40px 0}
 /* detail */
 .dhead{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
@@ -94,7 +117,7 @@ audio{width:100%;height:36px;margin-top:4px}
 const {INTERVIEW,VOWS,DECLS,MUSIC_LABELS,esc,fmtSize,dday,fmtDate,call,missing}=WED;
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
 const store={get(k){try{return sessionStorage.getItem(k)||localStorage.getItem(k)}catch(_){return null}},set(k,v,keep){try{sessionStorage.setItem(k,v);if(keep)localStorage.setItem(k,v)}catch(_){}},del(k){try{sessionStorage.removeItem(k);localStorage.removeItem(k)}catch(_){}}};
-let PW=store.get("wed_admin_pw")||"", LIST=[], USAGE=0, filter="upcoming", q="";
+let PW=store.get("wed_admin_pw")||"", LIST=[], USAGE=0, filter="upcoming", q="", VIEW=store.get("wed_admin_view")==="cal"?"cal":"list", CY=null, CM=null;
 const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2400)};
 const A=(action,body={})=>call(action,{pw:PW,...body});
 const linkOf=c=>WED_CONFIG.SITE_URL+"my.html?t="+c.token;
@@ -130,9 +153,39 @@ async function loadJeon(){ // 목록에 data가 안 오면 커플별로 불러�
   let found=false, i=0;
   const work=async()=>{ while(i<todo.length){ const c=todo[i++]; try{ const d=(await A("a_get",{id:c.id})).couple.data||{}; JEON[c.id]=d["x.jeon"]===true; if(JEON[c.id]) found=true; }catch(_){ JEON[c.id]=false; } } };
   await Promise.all([work(),work(),work(),work()]);
-  if(found&&$("#q")) renderList();
+  if(found&&$("#home")) renderList();
 }
 function statusBadge(c){ const lk=c.locked||(WED.pastDeadline(c.wedding_date)&&!c.allow_late); if(c.status==="submitted") return `<span class="st sub">제출완료${lk?" · 잠김":""}</span>`; if(lk) return `<span class="st lock">미제출 · 잠김</span>`; return `<span class="st draft">작성 중</span>`; }
+/* ---------- 달력 ---------- */
+function timeKey(t){ t=String(t||""); const m=t.match(/(\d{1,2})\s*(?:시|:)\s*(\d{1,2})?/); if(!m) return 9999; let h=+m[1], mi=+(m[2]||0); if(/오후|pm/i.test(t)&&h<12) h+=12; if(!/오전|오후|am|pm/i.test(t)&&h<8) h+=12; return h*60+mi; }
+function shortTime(t){ return String(t||"").replace(/^\s*오(전|후)\s*/,"").trim(); }
+function ymd(dt){ return dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0"); }
+function calHtml(){
+  const now=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Seoul"}));
+  if(CY===null){ CY=now.getFullYear(); CM=now.getMonth(); }
+  const today=ymd(now), first=new Date(CY,CM,1), lead=first.getDay(), days=new Date(CY,CM+1,0).getDate(), cells=lead+days>35?42:35;
+  const byDay={}; LIST.forEach(c=>{ if(c.wedding_date) (byDay[c.wedding_date]=byDay[c.wedding_date]||[]).push(c); });
+  Object.values(byDay).forEach(a=>a.sort((x,y)=>timeKey(x.wedding_time)-timeKey(y.wedding_time)));
+  let g="";
+  for(let i=0;i<cells;i++){ const dt=new Date(CY,CM,1-lead+i), k=ymd(dt), evs=byDay[k]||[];
+    const cls=["cell",dt.getMonth()!==CM?"out":"",dt.getDay()===0?"sun":"",dt.getDay()===6?"sat":"",k===today?"now":""].join(" ");
+    g+=`<div class="${cls}"><span class="d">${dt.getDate()}</span>${evs.map(c=>{ const t=shortTime(c.wedding_time); return `<button class="ev ${c.status==="submitted"?"sub":""} ${isJeon(c)?"jeon":""}" data-id="${esc(c.id)}">${t?`<b>${esc(t)}</b> `:""}${esc(c.groom_name||"?")} ${esc(c.bride_name||"?")}${isJeon(c)?'<span class="tag">전속</span>':""}</button>`; }).join("")}</div>`; }
+  const pre=CY+"-"+String(CM+1).padStart(2,"0")+"-";
+  const mon=LIST.filter(c=>(c.wedding_date||"").startsWith(pre)).sort((a,b)=>a.wedding_date.localeCompare(b.wedding_date)||timeKey(a.wedding_time)-timeKey(b.wedding_time));
+  const ns=mon.filter(c=>c.status==="submitted").length, W="일월화수목금토";
+  return `<div class="mhead"><button class="mnav2" id="cprev" aria-label="이전 달">‹</button><span class="mt">${CY}년 ${CM+1}월</span><button class="mnav2" id="cnext" aria-label="다음 달">›</button><button class="today" id="ctod">이번 달</button>
+    <span class="msum">${mon.length?`이달 예식 ${mon.length}쌍 · <b>제출완료 ${ns}</b> · <i>작성 중 ${mon.length-ns}</i>`:"이달 예식 없음"}</span></div>
+   <div class="legend"><span><em style="background:#e6f4ea;border-left:3px solid #3f8a5a"></em>제출완료</span><span><em style="background:#f5f0f0;border-left:3px solid #c9b8bc"></em>작성 중</span><span><em style="background:#1f2a44"></em>전속 (아이스퀘어)</span></div>
+   <div class="cal"><div class="dow"><div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div></div><div class="cgrid">${g}</div></div>
+   <div class="agenda"><h2 style="margin:4px 0 2px">${CM+1}월 예식</h2>${mon.length?mon.map(c=>{ const p=c.wedding_date.split("-"), dt=new Date(+p[0],+p[1]-1,+p[2]);
+     return `<div class="row" data-id="${esc(c.id)}"><span class="dd">${+p[1]}/${+p[2]} (${W[dt.getDay()]})</span><div><div class="nm">${c.wedding_time?esc(c.wedding_time)+" · ":""}${esc(c.groom_name||"?")} ♥ ${esc(c.bride_name||"?")}${isJeon(c)?'<span class="jeon">전속</span>':""}</div><div class="sub">${c.venue?esc(c.venue)+" "+esc(c.hall||""):"예식장 미기재"}</div></div><div class="r">${statusBadge(c)}</div></div>`; }).join(""):`<div class="empty" style="padding:18px 0">이달에는 등록된 예식이 없어요.</div>`}</div>`;
+}
+function bindCal(){
+  $("#cprev").onclick=()=>{ CM--; if(CM<0){CM=11;CY--;} renderList(); };
+  $("#cnext").onclick=()=>{ CM++; if(CM>11){CM=0;CY++;} renderList(); };
+  $("#ctod").onclick=()=>{ CY=null; renderList(); };
+  $$(".ev,.row").forEach(e=>e.onclick=()=>openDetail(e.dataset.id));
+}
 function renderList(){
   const today=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Seoul"})).toISOString().slice(0,10);
   let L=LIST.filter(c=>{ const past=c.wedding_date&&c.wedding_date<today;
@@ -140,16 +193,18 @@ function renderList(){
     if(q){ const s=(c.groom_name+c.bride_name+c.venue+c.hall+c.admin_memo).toLowerCase(); if(!s.includes(q.toLowerCase())) return false; } return true; });
   if(filter==="past") L=L.slice().reverse();
   const pct=Math.min(100,USAGE/1024/1024/1024/100*100);
-  $("#app").innerHTML=`<div class="top"><h1>예식링크 관리</h1><span class="sp"></span><button class="btn" id="add">+ 직접 등록</button><button class="btn sm" id="more">⋯</button></div>
+  $("#app").innerHTML=`<div class="top" id="home"><h1>예식링크 관리</h1><span class="sp"></span><div class="view" id="view"><button data-v="list" class="${VIEW==="list"?"on":""}">목록</button><button data-v="cal" class="${VIEW==="cal"?"on":""}">달력</button></div><button class="btn" id="add">+ 직접 등록</button><button class="btn sm" id="more">⋯</button></div>
   <div class="usage">예식 파일 사용량 ${fmtSize(USAGE)||"0MB"} <span class="muted">(arte-student 프로젝트 저장공간을 수강생 페이지와 함께 써요)</span><div class="ubar"><i style="width:${pct}%"></i></div></div>
-  <div class="filters">${[["upcoming","다가오는 예식"],["draft","작성 중"],["submitted","제출완료"],["past","지난 예식"],["all","전체"]].map(([k,l])=>`<button class="fchip ${filter===k?"on":""}" data-f="${k}">${l}</button>`).join("")}<input id="q" placeholder="이름 · 예식장 검색" value="${esc(q)}" style="max-width:200px;padding:5px 10px;font-size:13.5px;border-radius:18px"></div>
+  ${VIEW==="cal"?calHtml():`<div class="filters">${[["upcoming","다가오는 예식"],["draft","작성 중"],["submitted","제출완료"],["past","지난 예식"],["all","전체"]].map(([k,l])=>`<button class="fchip ${filter===k?"on":""}" data-f="${k}">${l}</button>`).join("")}<input id="q" placeholder="이름 · 예식장 검색" value="${esc(q)}" style="max-width:200px;padding:5px 10px;font-size:13.5px;border-radius:18px"></div>
   <div class="list">${L.length?L.map(c=>{ const nf=(c.files||[]).length; const del=c.delete_after?new Date(c.delete_after):null;
     return `<div class="row" data-id="${c.id}"><span class="dd">${c.wedding_date?dday(c.wedding_date):"-"}</span><div><div class="nm">${esc(c.groom_name||"?")} ♥ ${esc(c.bride_name||"?")}${isJeon(c)?'<span class="jeon">전속</span>':""}</div><div class="sub">${c.wedding_date?esc(fmtDate(c.wedding_date)):"날짜 미정"} ${esc(c.wedding_time||"")} ${c.venue?"· "+esc(c.venue):""} ${esc(c.hall||"")}${c.contact_phone?" · "+esc(c.contact_phone.replace(/(\d{3})(\d{3,4})(\d{4})/,"$1-$2-$3")):""}</div></div>
-    <div class="r">${statusBadge(c)}<span class="muted">파일 ${nf}개${del?` · ${del.getMonth()+1}/${del.getDate()} 삭제 예정`:""}</span></div></div>`; }).join(""):`<div class="empty">해당하는 커플이 없어요.<br><span style="font-size:13px">커플이 안내 링크에서 '우리 예식 페이지 작성하기'로 직접 페이지를 만들면 여기에 나타나요.</span></div>`}</div>`;
+    <div class="r">${statusBadge(c)}<span class="muted">파일 ${nf}개${del?` · ${del.getMonth()+1}/${del.getDate()} 삭제 예정`:""}</span></div></div>`; }).join(""):`<div class="empty">해당하는 커플이 없어요.<br><span style="font-size:13px">커플이 안내 링크에서 '우리 예식 페이지 작성하기'로 직접 페이지를 만들면 여기에 나타나요.</span></div>`}</div>`}`;
   $("#add").onclick=()=>editForm(null);
   $("#more").onclick=()=>{ modal(`<h3>설정</h3><div class="fg"><label>새 관리자 비밀번호 (6자 이상)</label><input type="password" id="np" autocomplete="new-password"></div><div class="mnav"><button class="btn" id="lo">로그아웃</button><button class="btn pri" id="cp">비밀번호 변경</button></div>`);
     $("#lo").onclick=()=>{ store.del("wed_admin_pw"); PW=""; closeModal(); start(); };
     $("#cp").onclick=async()=>{ try{ await A("a_change_pw",{newPw:$("#np").value}); PW=$("#np").value; store.set("wed_admin_pw",PW,!!localStorage.getItem("wed_admin_pw")); closeModal(); toast("비밀번호를 바꿨어요"); }catch(e){ toast(e.message);} }; };
+  $$("#view button").forEach(b=>b.onclick=()=>{ VIEW=b.dataset.v; store.set("wed_admin_view",VIEW,true); renderList(); });
+  if(VIEW==="cal"){ bindCal(); return; }
   $$("[data-f]").forEach(b=>b.onclick=()=>{ filter=b.dataset.f; renderList(); });
   $("#q").oninput=e=>{ q=e.target.value; const pos=e.target.selectionStart; renderList(); const n=$("#q"); n.focus(); n.setSelectionRange(pos,pos); };
   $$(".row").forEach(r=>r.onclick=()=>openDetail(r.dataset.id));
