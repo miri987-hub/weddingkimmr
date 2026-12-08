@@ -122,8 +122,16 @@ async function start(){
 }
 
 /* ---------- 목록 ---------- */
-async function loadList(){ const r=await A("a_list"); LIST=r.couples||[]; USAGE=r.usage||0; renderList(); if(r.removed) toast(`보관기간이 지난 ${r.removed}쌍을 자동 삭제했어요`); }
-const isJeon=c=>(c.data||{})["x.jeon"]===true;
+async function loadList(){ const r=await A("a_list"); LIST=r.couples||[]; USAGE=r.usage||0; renderList(); loadJeon(); if(r.removed) toast(`보관기간이 지난 ${r.removed}쌍을 자동 삭제했어요`); }
+const JEON={};
+const isJeon=c=>(c.data&&c.data["x.jeon"]===true)||JEON[c.id]===true;
+async function loadJeon(){ // 목록에 data가 안 오면 커플별로 불러와 '전속' 여부 확인
+  const todo=LIST.filter(c=>!c.data&&!(c.id in JEON)); if(!todo.length) return;
+  let found=false, i=0;
+  const work=async()=>{ while(i<todo.length){ const c=todo[i++]; try{ const d=(await A("a_get",{id:c.id})).couple.data||{}; JEON[c.id]=d["x.jeon"]===true; if(JEON[c.id]) found=true; }catch(_){ JEON[c.id]=false; } } };
+  await Promise.all([work(),work(),work(),work()]);
+  if(found&&$("#q")) renderList();
+}
 function statusBadge(c){ const lk=c.locked||(WED.pastDeadline(c.wedding_date)&&!c.allow_late); if(c.status==="submitted") return `<span class="st sub">제출완료${lk?" · 잠김":""}</span>`; if(lk) return `<span class="st lock">미제출 · 잠김</span>`; return `<span class="st draft">작성 중</span>`; }
 function renderList(){
   const today=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Seoul"})).toISOString().slice(0,10);
