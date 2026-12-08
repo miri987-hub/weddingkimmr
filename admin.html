@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>예식링크 관리 — 아나운서 김미령</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--rose:#8E2F45;--rose-d:#6E1F33;--rose-l:#F8ECEE;--line:#EBD3D8;--bg:#FCF9F5;--ink:#1a1a1a;--sub:#666;--red:#d0342c;--ok:#3f8a5a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans KR',-apple-system,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6}
+.wrap{max-width:920px;margin:0 auto;padding:18px 14px 80px}
+h1{font-family:'Noto Serif KR',serif;font-size:21px;font-weight:600}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.top .sp{flex:1}
+.btn{font:inherit;font-size:14px;font-weight:600;border-radius:10px;padding:9px 14px;cursor:pointer;border:1px solid #E3CFD4;background:#fff;color:#444;white-space:nowrap}
+.btn.pri{background:var(--rose);border-color:var(--rose);color:#fff}
+.btn.danger{color:var(--red);border-color:#F0C4CE}
+.btn.sm{font-size:13px;padding:6px 10px;border-radius:8px}
+.btn:disabled{opacity:.5}
+input,textarea,select{font:inherit;font-size:15px;border:1px solid #E3CFD4;border-radius:9px;padding:9px 11px;background:#fff;width:100%;outline:none}
+input:focus,textarea:focus{border-color:#D09BA7}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.usage{font-size:13px;color:var(--sub);margin-bottom:12px}
+.ubar{height:6px;background:#F1E4E7;border-radius:4px;overflow:hidden;margin-top:4px}
+.ubar i{display:block;height:100%;background:var(--rose)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.fchip{font:inherit;font-size:13.5px;border:1px solid #E6D2D7;background:#fff;border-radius:18px;padding:5px 12px;cursor:pointer}
+.fchip.on{background:#3A2C2F;color:#fff;border-color:#3A2C2F}
+.list{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.row:hover{border-color:#E2BCC5}
+.row .dd{font-weight:700;color:var(--rose-d);min-width:58px;font-size:14px}
+.row .nm{font-weight:700;font-size:15.5px}
+.row .sub{font-size:13px;color:var(--sub)}
+.row .r{margin-left:auto;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.st{font-size:12px;font-weight:700;border-radius:14px;padding:2px 9px;white-space:nowrap}
+.st.draft{background:#f3eeee;color:#7a6a6a}
+.st.sub{background:#e6f4ea;color:var(--ok)}
+.st.lock{background:#fff1dc;color:#8a5a10}
+.jeon{display:inline-block;vertical-align:2px;margin-left:6px;font-size:11.5px;font-weight:700;color:#fff;background:#1f2a44;border-radius:10px;padding:1px 8px}
+.muted{color:#999;font-size:12.5px}
+.empty{text-align:center;color:#999;padding:40px 0}
+/* detail */
+.dhead{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.dhead .t{font-family:'Noto Serif KR',serif;font-size:22px;font-weight:600}
+.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.linkbox{display:flex;gap:6px;margin-top:12px}
+.linkbox input{font-size:13px;color:#555;background:#faf6f6}
+h2{font-family:'Noto Serif KR',serif;font-size:17px;font-weight:600;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border:1px solid #EFDEE2;padding:8px 9px;vertical-align:top;text-align:left}
+th{background:#FCF7F2;font-weight:700;white-space:nowrap;width:1%}
+td.v{white-space:pre-wrap}
+.ord td:first-child{font-weight:700;white-space:nowrap;background:#fffafa;width:110px}
+.blank{color:#CAA8B0}
+.qa{border-bottom:1px solid #F4E6E9;padding:10px 0}
+.qa:last-child{border-bottom:none}
+.qa .qq{font-weight:700;font-size:14px;color:#5B3941;margin-bottom:4px}
+.qa .aa{white-space:pre-wrap;font-size:14.5px}
+.qa .who{font-size:12.5px;font-weight:700;color:var(--rose-d);margin-top:6px}
+.frow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #F4E6E9;flex-wrap:wrap}
+.frow:last-child{border-bottom:none}
+.frow .fl{font-size:12.5px;font-weight:700;color:var(--rose-d);min-width:90px}
+.frow .fn{flex:1;min-width:140px;font-size:14px;word-break:break-all}
+audio{width:100%;height:36px;margin-top:4px}
+.textbox{white-space:pre-wrap;background:#fffafa;border:1px solid #F3E3E7;border-radius:10px;padding:12px;font-family:'Noto Serif KR',serif;font-size:14.5px;line-height:1.9}
+.modal{position:fixed;inset:0;background:rgba(30,20,20,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.on{display:flex}
+.mbox{background:#fff;border-radius:16px;padding:20px;max-width:440px;width:100%;max-height:92vh;overflow:auto}
+.mbox h3{font-family:'Noto Serif KR',serif;font-size:18px;margin-bottom:12px}
+.mbox p{white-space:pre-line;color:#444;margin-bottom:14px}
+.fg{margin-bottom:10px}
+.fg label{display:block;font-size:13px;font-weight:700;color:#555;margin-bottom:4px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mnav{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2B2224;color:#fff;font-size:14px;border-radius:22px;padding:9px 18px;opacity:0;transition:opacity .2s;z-index:60;pointer-events:none}
+.toast.on{opacity:1}
+.login{max-width:360px;margin:12vh auto 0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
+.login h1{margin-bottom:6px}
+.login p{font-size:13.5px;color:var(--sub);margin-bottom:14px}
+@media print{body{background:#fff}.noprint,.top,.actions,.linkbox,audio,.frow .btn{display:none!important}.panel{border:none;padding:0 0 14px;break-inside:avoid}.wrap{max-width:none;padding:0}}
+@media(max-width:560px){.g2{grid-template-columns:1fr}.row{flex-wrap:wrap}.row .r{margin-left:0;align-items:flex-start;flex-direction:row}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+<script src="wedding-schema.js"></script>
+<script>
+(function(){
+const {INTERVIEW,VOWS,DECLS,MUSIC_LABELS,esc,fmtSize,dday,fmtDate,call,missing}=WED;
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const store={get(k){try{return sessionStorage.getItem(k)||localStorage.getItem(k)}catch(_){return null}},set(k,v,keep){try{sessionStorage.setItem(k,v);if(keep)localStorage.setItem(k,v)}catch(_){}},del(k){try{sessionStorage.removeItem(k);localStorage.removeItem(k)}catch(_){}}};
+let PW=store.get("wed_admin_pw")||"", LIST=[], USAGE=0, filter="upcoming", q="";
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2400)};
+const A=(action,body={})=>call(action,{pw:PW,...body});
+const linkOf=c=>WED_CONFIG.SITE_URL+"my.html?t="+c.token;
+async function copy(txt){ try{ await navigator.clipboard.writeText(txt); toast("복사했어요"); }catch(_){ const ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); toast("복사했어요"); } }
+function modal(html){ $("#mbox").innerHTML=html; $("#modal").classList.add("on"); }
+function closeModal(){ $("#modal").classList.remove("on"); }
+$("#modal").addEventListener("click",e=>{ if(e.target.id==="modal") closeModal(); });
+function confirmBox(title,msg,yes){ return new Promise(res=>{ modal(`<h3>${esc(title)}</h3><p>${esc(msg)}</p><div class="mnav"><button class="btn" id="cn">취소</button><button class="btn pri" id="cy">${esc(yes||"확인")}</button></div>`); $("#cn").onclick=()=>{closeModal();res(false)}; $("#cy").onclick=()=>{closeModal();res(true)}; }); }
+function inviteMsg(c){ return `안녕하세요, 아나운서 김미령입니다 🤍\n${c.groom_name||""} · ${c.bride_name||""} 님 전용 예식 준비 페이지예요.\n\n아래 링크에서 식순 작성, 음원·파일 업로드, 인터뷰까지 한 번에 해 주시면 돼요!\n(쓰는 동안 자동 저장되고, 두 분이 각자 폰으로 나눠 쓰셔도 돼요)\n\n▶ ${linkOf(c)}\n\n예식일로부터 4주 전까지 작성 후 '제출하기'를 눌러 주세요 :)`; }
+
+/* ---------- 로그인 ---------- */
+async function start(){
+  if(PW){ try{ await loadList(); return; }catch(e){ if(e.status!==401){ $("#app").innerHTML=`<div class="empty">${esc(e.message)}</div>`; return; } PW=""; store.del("wed_admin_pw"); } }
+  let has=true; try{ has=(await call("a_status",{})).hasPassword; }catch(e){ $("#app").innerHTML=`<div class="empty">${esc(e.message)}</div>`; return; }
+  $("#app").innerHTML=`<div class="login"><h1>예식링크 관리</h1><p>${has?"관리자 비밀번호를 입력해 주세요.":"처음이시네요! 앞으로 쓸 관리자 비밀번호를 정해 주세요 (6자 이상)."}</p>
+    <div class="fg"><input type="password" id="pw" placeholder="비밀번호" autocomplete="${has?"current-password":"new-password"}"></div>
+    ${has?"":`<div class="fg"><input type="password" id="pw2" placeholder="비밀번호 한 번 더" autocomplete="new-password"></div>`}
+    <label style="display:flex;gap:6px;align-items:center;font-size:13.5px;color:#555;margin:6px 0 14px"><input type="checkbox" id="keep" style="width:auto"> 이 기기에서 로그인 유지</label>
+    <button class="btn pri" id="go" style="width:100%">${has?"들어가기":"비밀번호 정하기"}</button><p id="err" style="color:var(--red);margin:10px 0 0;font-size:13.5px"></p></div>`;
+  const submit=async()=>{ const pw=$("#pw").value; $("#err").textContent="";
+    try{ if(!has){ if(pw!==$("#pw2").value){ $("#err").textContent="두 비밀번호가 달라요."; return; } await call("a_setup",{newPw:pw}); }
+      const keep=$("#keep").checked; PW=pw; await loadList(); store.set("wed_admin_pw",pw,keep); }
+    catch(e){ PW=""; const er=$("#err"); if(er) er.textContent=e.message; else toast(e.message); } };
+  $("#go").onclick=submit; $("#pw").onkeydown=e=>{ if(e.key==="Enter") submit(); };
+}
+
+/* ---------- 목록 ---------- */
+async function loadList(){ const r=await A("a_list"); LIST=r.couples||[]; USAGE=r.usage||0; renderList(); if(r.removed) toast(`보관기간이 지난 ${r.removed}쌍을 자동 삭제했어요`); }
+const isJeon=c=>(c.data||{})["x.jeon"]===true;
+function statusBadge(c){ const lk=c.locked||(WED.pastDeadline(c.wedding_date)&&!c.allow_late); if(c.status==="submitted") return `<span class="st sub">제출완료${lk?" · 잠김":""}</span>`; if(lk) return `<span class="st lock">미제출 · 잠김</span>`; return `<span class="st draft">작성 중</span>`; }
+function renderList(){
+  const today=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Seoul"})).toISOString().slice(0,10);
+  let L=LIST.filter(c=>{ const past=c.wedding_date&&c.wedding_date<today;
+    if(filter==="upcoming"&&past) return false; if(filter==="past"&&!past) return false; if(filter==="submitted"&&c.status!=="submitted") return false; if(filter==="draft"&&c.status==="submitted") return false;
+    if(q){ const s=(c.groom_name+c.bride_name+c.venue+c.hall+c.admin_memo).toLowerCase(); if(!s.includes(q.toLowerCase())) return false; } return true; });
+  if(filter==="past") L=L.slice().reverse();
+  const pct=Math.min(100,USAGE/1024/1024/1024/100*100);
+  $("#app").innerHTML=`<div class="top"><h1>예식링크 관리</h1><span class="sp"></span><button class="btn" id="add">+ 직접 등록</button><button class="btn sm" id="more">⋯</button></div>
+  <div class="usage">예식 파일 사용량 ${fmtSize(USAGE)||"0MB"} <span class="muted">(arte-student 프로젝트 저장공간을 수강생 페이지와 함께 써요)</span><div class="ubar"><i style="width:${pct}%"></i></div></div>
+  <div class="filters">${[["upcoming","다가오는 예식"],["draft","작성 중"],["submitted","제출완료"],["past","지난 예식"],["all","전체"]].map(([k,l])=>`<button class="fchip ${filter===k?"on":""}" data-f="${k}">${l}</button>`).join("")}<input id="q" placeholder="이름 · 예식장 검색" value="${esc(q)}" style="max-width:200px;padding:5px 10px;font-size:13.5px;border-radius:18px"></div>
+  <div class="list">${L.length?L.map(c=>{ const nf=(c.files||[]).length; const del=c.delete_after?new Date(c.delete_after):null;
+    return `<div class="row" data-id="${c.id}"><span class="dd">${c.wedding_date?dday(c.wedding_date):"-"}</span><div><div class="nm">${esc(c.groom_name||"?")} ♥ ${esc(c.bride_name||"?")}${isJeon(c)?'<span class="jeon">전속</span>':""}</div><div class="sub">${c.wedding_date?esc(fmtDate(c.wedding_date)):"날짜 미정"} ${esc(c.wedding_time||"")} ${c.venue?"· "+esc(c.venue):""} ${esc(c.hall||"")}${c.contact_phone?" · "+esc(c.contact_phone.replace(/(\d{3})(\d{3,4})(\d{4})/,"$1-$2-$3")):""}</div></div>
+    <div class="r">${statusBadge(c)}<span class="muted">파일 ${nf}개${del?` · ${del.getMonth()+1}/${del.getDate()} 삭제 예정`:""}</span></div></div>`; }).join(""):`<div class="empty">해당하는 커플이 없어요.<br><span style="font-size:13px">커플이 안내 링크에서 '우리 예식 페이지 작성하기'로 직접 페이지를 만들면 여기에 나타나요.</span></div>`}</div>`;
+  $("#add").onclick=()=>editForm(null);
+  $("#more").onclick=()=>{ modal(`<h3>설정</h3><div class="fg"><label>새 관리자 비밀번호 (6자 이상)</label><input type="password" id="np" autocomplete="new-password"></div><div class="mnav"><button class="btn" id="lo">로그아웃</button><button class="btn pri" id="cp">비밀번호 변경</button></div>`);
+    $("#lo").onclick=()=>{ store.del("wed_admin_pw"); PW=""; closeModal(); start(); };
+    $("#cp").onclick=async()=>{ try{ await A("a_change_pw",{newPw:$("#np").value}); PW=$("#np").value; store.set("wed_admin_pw",PW,!!localStorage.getItem("wed_admin_pw")); closeModal(); toast("비밀번호를 바꿨어요"); }catch(e){ toast(e.message);} }; };
+  $$("[data-f]").forEach(b=>b.onclick=()=>{ filter=b.dataset.f; renderList(); });
+  $("#q").oninput=e=>{ q=e.target.value; const pos=e.target.selectionStart; renderList(); const n=$("#q"); n.focus(); n.setSelectionRange(pos,pos); };
+  $$(".row").forEach(r=>r.onclick=()=>openDetail(r.dataset.id));
+}
+
+/* ---------- 등록 / 수정 ---------- */
+function editForm(c){
+  const v=k=>esc(c?c[k]||"":"");
+  modal(`<h3>${c?"커플 정보 수정":"새 커플 등록"}</h3>
+   <div class="g2"><div class="fg"><label>신랑 이름</label><input id="e_groom_name" value="${v("groom_name")}"></div><div class="fg"><label>신부 이름</label><input id="e_bride_name" value="${v("bride_name")}"></div></div>
+   <div class="g2"><div class="fg"><label>예식일</label><input type="date" id="e_wedding_date" value="${v("wedding_date")}"></div><div class="fg"><label>예식 시간</label><input id="e_wedding_time" value="${v("wedding_time")}" placeholder="오후 1시 30분"></div></div>
+   <div class="g2"><div class="fg"><label>예식장</label><input id="e_venue" value="${v("venue")}"></div><div class="fg"><label>홀</label><input id="e_hall" value="${v("hall")}"></div></div>
+   <div class="fg"><label>메모 (커플에게는 안 보여요)</label><textarea id="e_admin_memo" rows="3">${v("admin_memo")}</textarea></div>
+   <p class="muted" style="margin:0">제출 전에는 예식일 기준 12주 뒤, 제출 후에는 제출일 기준 12주 뒤 자동 삭제돼요.</p>
+   <div class="mnav"><button class="btn" id="cx">취소</button><button class="btn pri" id="sv">${c?"저장":"등록하고 링크 만들기"}</button></div>`);
+  $("#cx").onclick=closeModal;
+  $("#sv").onclick=async()=>{ const body={}; ["groom_name","bride_name","wedding_date","wedding_time","venue","hall","admin_memo"].forEach(k=>body[k]=$("#e_"+k).value.trim());
+    $("#sv").disabled=true;
+    try{ const r=c?await A("a_update",{id:c.id,...body}):await A("a_create",body); closeModal(); await loadList(); openDetail(r.couple.id, !c); }
+    catch(e){ $("#sv").disabled=false; toast(e.message); } };
+}
+
+/* ---------- 상세 ---------- */
+let CUR=null;
+async function openDetail(id,fresh){
+  try{ CUR=(await A("a_get",{id})).couple; }catch(e){ toast(e.message); return; }
+  const c=CUR, d=c.data||{}, F=c.files||[];
+  const fb={"info.date":c.wedding_date,"info.time":c.wedding_time,"info.venue":c.venue,"info.hall":c.hall,"info.groom_name":c.groom_name,"info.bride_name":c.bride_name};
+  const val=k=>{ const x=(d[k]===undefined||d[k]==="")&&fb[k]?fb[k]:d[k]; if(Array.isArray(x)) return x.length?esc(x.join(", ")):'<span class="blank">—</span>'; return x===undefined||x===""||x===null?'<span class="blank">—</span>':esc(x); };
+  const miss=missing(d,F,c);
+  const del=c.delete_after?new Date(c.delete_after):null;
+  const fileLinks=slot=>F.filter(f=>f.slot===slot).map(f=>`🎵 ${esc(f.name)}`).join("<br>");
+  const music=slot=>{ const parts=[]; const fl=fileLinks(slot); if(fl) parts.push(fl); else if(d[`m.${slot}.none`]) parts.push("음원 없음 / 식장 BGM"); if(d[`m.${slot}.title`]) parts.push("곡: "+esc(d[`m.${slot}.title`])); if(d[`m.${slot}.timing`]) parts.push('<b>타이밍: '+esc(d[`m.${slot}.timing`])+"</b>"); return parts.join("<br>"); };
+  const orderRows=WED.orderList(d).map((it,i)=>{
+    const title=it.custom?(((d["order.custom"]||[]).find(x=>x.id===it.id)||{}).title||"추가 식순"):it.title;
+    const parts=[];
+    if(it.kind==="vow"){ const vf=F.filter(f=>f.slot==="vowfile"); parts.push(d["vow.mc"]?"<b>혼인서약서 3 (사회자 질문)</b>":vf.length?"📄 "+vf.map(f=>esc(f.name)).join(", "):'<span class="blank">파일 아직 안 올림</span>'); }
+    else { const t=WED.itemDetail(it,d); if(t) parts.push(esc(t)); }
+    return `<tr><td>${i+1}. ${esc(title)}${it.custom?' <span style="color:#6a55b0;font-size:11px">추가</span>':""}</td><td class="v">${parts.join("<br>")||'<span class="blank">—</span>'}</td></tr>`;
+  }).join("");
+  const musicRows=WED.musicSlots(d).map(m=>{ const fl=F.filter(f=>f.slot===m.slot); const bits=[]; if(fl.length) bits.push(fl.map(f=>`🎵 ${esc(f.name)}`).join("<br>")); else if(d[`m.${m.slot}.none`]) bits.push(esc(m.noneLabel||"없음")); else bits.push('<span class="blank">아직 안 올림</span>'); if(d[`m.${m.slot}.title`]) bits.push("곡: "+esc(d[`m.${m.slot}.title`])); if(d[`m.${m.slot}.timing`]) bits.push("<b>타이밍: "+esc(d[`m.${m.slot}.timing`])+"</b>"); if(d[`m.${m.slot}.direct`]) bits.push("연출: "+esc(d[`m.${m.slot}.direct`])); return `<tr><td>${esc(m.label)}</td><td class="v">${bits.join("<br>")}</td></tr>`; }).join("");
+  const vowSel=VOWS.find(x=>x.id===d["vow.choice"]), declSel=DECLS.find(x=>x.id===d["decl.choice"]);
+  const qa=INTERVIEW.map((q,i)=>`<div class="qa"><div class="qq">Q${i+1}. ${esc(q.q)}</div>${q.pair?`<div class="who">🤵 ${esc(q.pair[0])}</div><div class="aa">${val(q.k+"_groom")}</div><div class="who">👰 ${esc(q.pair[1])}</div><div class="aa">${val(q.k+"_bride")}</div>`:`<div class="aa">${val(q.k)}</div>`}</div>`).join("");
+  const slotName=s=>{ const mm=WED.musicSlots(d).find(x=>x.slot===s); if(mm) return mm.label; if(s.startsWith("cu_")){ const cu=(d["order.custom"]||[]).find(x=>"cu_"+x.id===s); return cu?(cu.title||"추가 식순"):"추가 식순"; } if(s.startsWith("sp_")){ const sp=(d.speeches||[]).find(x=>"sp_"+x.id===s); return sp?`${sp.type} ${sp.name||""}`:"축가"; } return MUSIC_LABELS[s]||s; };
+  const isAudio=f=>/^audio|\.(mp3|m4a|wav|aac|flac|ogg)$/i.test(f.type||f.name);
+
+  $("#app").innerHTML=`<div class="top noprint"><button class="btn" id="back">← 목록</button><span class="sp"></span><button class="btn" id="print">인쇄 / PDF</button></div>
+  <div class="panel"><div class="dhead"><div><div class="t">${esc(c.groom_name)} ♥ ${esc(c.bride_name)}${isJeon(c)?'<span class="jeon">전속</span>':""}</div><div class="sub" style="color:#666">${c.wedding_date?esc(fmtDate(c.wedding_date))+" · "+dday(c.wedding_date):"날짜 미정"} ${esc(c.wedding_time)} · ${esc(c.venue)} ${esc(c.hall)}</div></div><span class="sp" style="flex:1"></span>${statusBadge(c)}</div>
+   <div class="muted" style="margin-top:6px">${c.submitted_at?`제출 ${new Date(c.submitted_at).toLocaleString("ko-KR")} · `:""}마지막 수정 ${new Date(c.updated_at).toLocaleString("ko-KR")}${del?` · <b style="color:#a55">${del.getFullYear()}.${del.getMonth()+1}.${del.getDate()} 자동 삭제</b>`:""}</div>
+   ${c.admin_memo?`<div style="margin-top:8px;font-size:14px;background:#fffaf0;border:1px solid #f3e6c8;border-radius:8px;padding:8px 10px;white-space:pre-wrap">📝 ${esc(c.admin_memo)}</div>`:""}
+   <div class="linkbox"><input readonly value="${esc(linkOf(c))}"><button class="btn sm" id="cl">링크 복사</button><button class="btn sm pri" id="cm">톡 안내문 복사</button></div>
+   <div class="actions"><a class="btn sm" href="${esc(linkOf(c))}" target="_blank">커플 화면 열기</a><button class="btn sm" id="ed">정보 수정</button>
+   ${(c.locked||(WED.pastDeadline(c.wedding_date)&&!c.allow_late))?`<button class="btn sm" id="unlock">커플 수정 허용</button>`:`<button class="btn sm" id="lock">커플 수정 잠그기</button>`}
+   <button class="btn sm" id="cpall">전체 내용 텍스트 복사</button><button class="btn sm danger" id="del">삭제</button></div>
+   ${fresh?`<p style="margin-top:10px;color:var(--ok);font-weight:700">✓ 등록됐어요! '톡 안내문 복사'를 눌러 커플에게 보내 주세요.</p>`:""}
+   ${c.status!=="submitted"&&miss.length?`<p class="muted" style="margin-top:8px">아직 비어 있는 필수 항목 ${miss.length}개</p>`:""}
+  </div>
+  <div class="panel"><h2>기본 정보</h2><table>
+   <tr><th>예식일</th><td>${val("info.date")} ${val("info.time")}</td><th>예식장 · 홀</th><td>${val("info.venue")} ${val("info.hall")}</td></tr>
+   <tr><th>신랑</th><td>${val("info.groom_name")} (${val("info.groom_age")})<br>${val("info.groom_phone")}</td><th>신부</th><td>${val("info.bride_name")} (${val("info.bride_age")})<br>${val("info.bride_phone")}</td></tr>
+   <tr><th>이벤트</th><td colspan="3">${val("info.events")}</td></tr>
+   <tr><th>청첩장</th><td colspan="3">${d["f.invite_link"]?`<a href="${esc(d["f.invite_link"])}" target="_blank">${esc(d["f.invite_link"])}</a>`:'<span class="blank">—</span>'}</td></tr>
+   <tr><th>식중영상</th><td colspan="3">${d["f.video_link"]?`<a href="${esc(d["f.video_link"])}" target="_blank">${esc(d["f.video_link"])}</a> `:""}${fileLinks("video")} ${d["f.video_when"]?"· 상영: "+esc(d["f.video_when"]):""}${d["f.video_about"]?"<br>내용: "+esc(d["f.video_about"]):""}</td></tr>
+  </table></div>
+  <div class="panel"><h2>식순</h2><table class="ord"><tr><th>식순</th><th>희망 진행 방식</th></tr>${orderRows}</table></div>
+  <div class="panel"><h2>음원 · 타이밍</h2><table class="ord"><tr><th>음원</th><th>파일 · 곡 · 타이밍</th></tr>${musicRows}</table></div>
+  <div class="panel"><h2>성혼선언문 — ${declSel?esc(declSel.title):"미선택"}${declSel&&declSel.who==="parent"?` · ${esc(d["decl.rel"]||"")} ${esc(d["decl.name"]||"")}`:""}</h2>${declSel?`<div class="textbox"><div style="text-align:center;font-weight:600;letter-spacing:.3em;margin-bottom:10px">성 혼 선 언 문</div>${esc(declSel.text)}<div style="text-align:right;margin-top:12px;font-weight:600">${esc(declSel.sign).replace(/\n/g,"<br>")}</div></div>`:""}${fileLinks("declfile")?`<p style="margin-top:8px">📄 올린 파일: ${F.filter(f=>f.slot==="declfile").map(f=>esc(f.name)).join(", ")}</p>`:""}</div>
+  <div class="panel"><h2>음원 · 파일 (${F.length})</h2>${F.length?F.map(f=>`<div class="frow"><span class="fl">${esc(slotName(f.slot))}</span><span class="fn">${esc(f.name)} <span class="muted">${fmtSize(f.size)}</span></span>${isAudio(f)?`<button class="btn sm" data-play="${f.id}">▶ 듣기</button>`:`<button class="btn sm" data-open="${f.id}">열기</button>`}<button class="btn sm" data-dl="${f.id}">다운로드</button></div>`).join(""):'<p class="muted">올린 파일이 없어요.</p>'}</div>
+  <div class="panel"><h2>인터뷰</h2>${qa}</div>`;
+
+  $("#back").onclick=()=>{ loadList(); window.scrollTo(0,0); };
+  $("#print").onclick=()=>window.print();
+  $("#cl").onclick=()=>copy(linkOf(c));
+  $("#cm").onclick=()=>copy(inviteMsg(c));
+  $("#ed").onclick=()=>editForm(c);
+  const lk=$("#lock"), ul=$("#unlock");
+  if(lk) lk.onclick=async()=>{ await A("a_update",{id:c.id,locked:true}); toast("수정을 잠갔어요"); openDetail(c.id); };
+  if(ul) ul.onclick=async()=>{ if(!await confirmBox("수정을 허용할까요?","예식 3주 전이 지났어도 커플이 링크에서 다시 고칠 수 있게 돼요.","수정 허용")) return; await A("a_update",{id:c.id,locked:false}); toast("수정을 허용했어요"); openDetail(c.id); };
+  $("#del").onclick=async()=>{ if(!await confirmBox("정말 삭제할까요?",`${c.groom_name} ♥ ${c.bride_name}\n작성 내용과 올린 파일 ${F.length}개가 모두 지워지고 되돌릴 수 없어요.`,"영구 삭제")) return; try{ await A("a_delete",{id:c.id}); toast("삭제했어요"); loadList(); }catch(e){ toast(e.message);} };
+  $("#cpall").onclick=()=>copy(plainText(c));
+  $$("[data-play]").forEach(b=>b.onclick=async()=>{ const {url}=await A("a_file_url",{id:c.id,fileId:b.dataset.play}); let a=b.parentElement.querySelector("audio"); if(!a){ a=document.createElement("audio"); a.controls=true; b.parentElement.appendChild(a);} a.src=url; a.play().catch(()=>{}); });
+  $$("[data-open]").forEach(b=>b.onclick=async()=>{ const w=window.open("","_blank"); const {url}=await A("a_file_url",{id:c.id,fileId:b.dataset.open}); w.location=url; });
+  $$("[data-dl]").forEach(b=>b.onclick=async()=>{ const {url}=await A("a_file_url",{id:c.id,fileId:b.dataset.dl,download:true}); location.href=url; });
+  window.scrollTo(0,0);
+}
+
+function plainText(c){
+  const d=c.data||{}, F=c.files||[], L=[];
+  const g=k=>{ const x=d[k]; return Array.isArray(x)?x.join(", "):(x||""); };
+  L.push(`[${c.groom_name} ♥ ${c.bride_name}] ${g("info.date")} ${g("info.time")} ${g("info.venue")} ${g("info.hall")}`);
+  L.push(`신랑 ${g("info.groom_name")} ${g("info.groom_age")} ${g("info.groom_phone")} / 신부 ${g("info.bride_name")} ${g("info.bride_age")} ${g("info.bride_phone")} `);
+  L.push(`이벤트: ${g("info.events")}`); L.push("");
+  L.push("■ 식순");
+  WED.orderList(d).forEach((it,i)=>{ const title=it.custom?(((d["order.custom"]||[]).find(x=>x.id===it.id)||{}).title||"추가 식순"):it.title; L.push(`${i+1}. ${title}: ${WED.itemDetail(it,d)||"-"}`.replace(/\n/g," / ")); });
+  L.push(""); L.push("■ 음원");
+  WED.musicSlots(d).forEach(m=>{ const fl=F.filter(x=>x.slot===m.slot).map(x=>x.name).join(", "); L.push(`- ${m.label}: ${[fl||(d[`m.${m.slot}.none`]?"없음":"미업로드"), d[`m.${m.slot}.title`]&&"곡 "+d[`m.${m.slot}.title`], d[`m.${m.slot}.timing`]&&"타이밍 "+d[`m.${m.slot}.timing`], d[`m.${m.slot}.direct`]&&"연출 "+d[`m.${m.slot}.direct`]].filter(Boolean).join(" · ")}`); });
+  if(g("f.video_when")||g("f.video_about")||g("f.video_link")){ L.push(""); L.push(`■ 식중영상: ${[g("f.video_when")&&"상영 "+g("f.video_when"),g("f.video_about"),g("f.video_link")].filter(Boolean).join(" / ")}`); }
+  L.push(""); L.push("■ 인터뷰");
+  INTERVIEW.forEach((q,i)=>{ L.push(`Q${i+1}. ${q.q}`); if(q.pair){ L.push(`(신랑) ${g(q.k+"_groom")}`); L.push(`(신부) ${g(q.k+"_bride")}`); } else L.push(g(q.k)); L.push(""); });
+  return L.join("\n");
+}
+
+start();
+})();
+</script>
+</body>
+</html>
